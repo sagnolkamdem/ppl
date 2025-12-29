@@ -1,0 +1,42 @@
+Résultats obtenus : 
+
+  Livre: clean_code
+    E[Recommendation] = 3.0054
+
+  Livre: deep_learning
+    E[Recommendation] = 2.9704
+
+  Livre: orwell_1984
+    E[Recommendation] = 3.0248
+
+  Livre: hacking_the_art_of_exploitation
+    E[Recommendation] = 3.0332
+
+  Livre: designing_data_intensive_apps
+    E[Recommendation] = 2.9950
+
+  Interpretation :
+  - E[Rec] proche de 3 (distributions uniformes)
+  - Variations dues a echantillonnage Monte Carlo
+ 
+1) Expected Recommendation ≈ 3 pour tous les livres :
+   - Quality uniforme sur {1,2,3,4,5} → E[Quality] = 3
+   - Kindness uniforme sur {1,2,3,4,5} → E[Kindness] = 3  
+   - Client honnête (70%) : Rec ≈ Quality → E[Rec] ≈ 3
+   - Client malhonnête (30%) : Rec ≈ (Q+K)/2 → E[Rec] ≈ 3
+   - Dans tous les cas : E[Rec] ≈ 3
+
+2) Variations (2.97 à 3.03) :
+   - Dues à l'échantillonnage Monte Carlo (1000 échantillons)
+   - Augmenter nb_samples réduirait normalement la variance
+
+3) Structure du modèle :
+   - 5 livres : clean_code, deep_learning, orwell_1984, hacking_the_art_of_exploitation, designing_data_intensive_apps
+   - 5 clients : pape, sagnol, hind, yamal, mario
+   - P(Honest) = 0.7
+   - Quality, Kindness : uniformes 1..5
+   - Recommendation : dépend de Honest, Quality, Kindness
+
+4) Paramètres pour l'inférence :
+   - nb_samples = 1000
+   - Méthode : Monte Carlo (mcintyre)

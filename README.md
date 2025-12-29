@@ -1,1 +1,0 @@
-Projet IA Symbolique
